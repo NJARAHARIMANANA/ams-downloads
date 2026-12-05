@@ -1,218 +1,593 @@
 <!DOCTYPE html>
-<html lang="mg">
+<html lang="fr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMS Software Store — Fampidinana APK sy Logiciel Maimaim-poana</title>
+  <title>AMS Software Store — Catalogue Officiel APK & Logiciels PC</title>
+  <!-- Chargement de Tailwind CSS pour une mise en page fluide et responsive -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter pour une typographie moderne et lisible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Icônes Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    body { background-color: #0b1120; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
-    .glass { background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(148, 163, 184, 0.15); }
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 45%);
+    }
+    .glass-panel {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .app-card {
+      background: linear-gradient(165deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 14px 30px -10px rgba(16, 185, 129, 0.18);
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Lohateny ambony -->
-  <header class="glass sticky top-0 z-40 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center font-bold text-white text-lg shadow-lg">
-          AMS
+  <!-- ===================================================================== -->
+  <!-- EN-TÊTE DE NAVIGATION PROFESSIONNELLE                                 -->
+  <!-- ===================================================================== -->
+  <header class="glass-panel sticky top-0 z-40 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Logo Géométrique SVG & Identité de marque -->
+      <a href="#" onclick="resetAllFilters(event)" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 p-0.5 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-slate-950/90 rounded-[14px] flex items-center justify-center">
+            <!-- Logo SVG Géométrique AMS -->
+            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="amsGrad1" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#34d399" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+                <linearGradient id="amsGrad2" x1="20" y1="8" x2="20" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+              </defs>
+              <!-- Hexagone géométrique externe -->
+              <path d="M20 3L35 11.66V28.34L20 37L5 28.34V11.66L20 3Z" stroke="url(#amsGrad1)" stroke-width="2.4" stroke-linejoin="round" />
+              <!-- Monogramme stylisé A + flèche de téléchargement -->
+              <path d="M20 10L29 27H24.2L20 18.5L15.8 27H11L20 10Z" fill="url(#amsGrad2)" />
+              <path d="M16.5 23.5H23.5L20 29.5L16.5 23.5Z" fill="#10b981" />
+            </svg>
+          </div>
         </div>
         <div>
-          <h1 class="text-lg font-bold text-white leading-tight">AMS Software Store</h1>
-          <p class="text-xs text-slate-400">APK & Logiciel Maimaim-poana</p>
+          <div class="flex items-center gap-2">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">AMS Software Store</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              Vérifié
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 font-medium">Distribution Officielle APK Android & Logiciels PC</p>
         </div>
-      </div>
+      </a>
 
-      <div class="flex items-center gap-2 flex-wrap">
-        <button id="btnAdminLogin" onclick="openLoginModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium border border-slate-700 transition">
-          <i class="fa-solid fa-lock mr-1.5 text-emerald-400"></i> Hiditra Admin
+      <!-- Actions Administrateur -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <button id="btnAdminLogin" onclick="openLoginModal()" class="px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700/80 transition flex items-center gap-2 shadow-sm">
+          <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+          <span>Espace Admin</span>
         </button>
+
+        <!-- Barre d'outils affichée uniquement après connexion Admin -->
         <div id="adminControls" class="hidden flex items-center gap-2 flex-wrap">
-          <button onclick="openAddModal()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow transition">
-            <i class="fa-solid fa-plus mr-1"></i> Ampidiro APK / Logiciel
+          <button onclick="openFormModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-emerald-600/20 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-plus"></i>
+            <span>Ajouter un logiciel</span>
           </button>
-          <button onclick="exportJSON()" class="px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-medium transition">
-            <i class="fa-solid fa-file-export mr-1"></i> Hanondrana JSON
+          <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-cyan-600/20 transition flex items-center gap-1.5" title="Télécharger catalogue.json pour GitHub Pages">
+            <i class="fa-solid fa-file-export"></i>
+            <span>Exporter JSON</span>
           </button>
-          <button onclick="logoutAdmin()" class="px-3 py-2 rounded-lg bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 text-sm border border-rose-500/30 transition">
-            Hivoaka
+          <button onclick="openPublishGuideModal()" class="px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-xs sm:text-sm font-semibold border border-amber-500/30 transition flex items-center gap-1.5" title="Comment rendre vos ajouts visibles à tous">
+            <i class="fa-solid fa-circle-info"></i>
+            <span class="hidden md:inline">Guide Publication</span>
+          </button>
+          <button onclick="logoutAdmin()" class="px-3 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs sm:text-sm font-medium border border-rose-500/30 transition" title="Se déconnecter">
+            <i class="fa-solid fa-right-from-bracket"></i>
           </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Fikarohana sy Sivana -->
-  <section class="max-w-7xl mx-auto w-full px-4 pt-8 pb-4">
-    <div class="flex flex-col md:flex-row gap-3 justify-between items-center">
-      <div class="relative w-full md:w-96">
-        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-        <input id="searchInput" type="text" oninput="renderApps()" placeholder="Hitady APK na Logiciel..."
-          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+  <!-- ===================================================================== -->
+  <!-- BANNIÈRE D'EXPLICATION WORKFLOW ADMIN (Visible uniquement en mode Admin)-->
+  <!-- ===================================================================== -->
+  <div id="adminWorkflowBanner" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 pt-5">
+    <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-slate-900/90 to-cyan-500/15 border border-amber-500/35 p-4 sm:p-5 shadow-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-lg">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-amber-200">
+              Mode Administrateur actif — Comment publier vos ajouts pour tous les visiteurs ?
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+              Vos ajouts sont <strong>immédiatement sauvegardés dans ce navigateur</strong> (ils ne disparaîtront pas au rechargement). Cependant, comme le site est hébergé sur <strong>GitHub Pages</strong> sans serveur payant, les autres appareils ne verront vos nouveaux logiciels qu'après avoir cliqué sur <strong class="text-cyan-300">« Exporter JSON »</strong> et envoyé le fichier <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300 font-mono text-xs">catalogue.json</code> dans votre dépôt GitHub.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow transition flex items-center gap-2">
+            <i class="fa-solid fa-download"></i>
+            <span>Télécharger catalogue.json</span>
+          </button>
+          <button onclick="openPublishGuideModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+            Étapes détaillées
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION HERO & BARRE DE RECHERCHE / FILTRES                           -->
+  <!-- ===================================================================== -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-8 pb-4">
+    <div class="glass-panel rounded-3xl p-6 sm:p-8 mb-6 border border-slate-800/90">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
+          <i class="fa-solid fa-bolt"></i> Téléchargements directs & gratuits 24h/24
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Téléchargez vos applications Android et logiciels PC en toute confiance
+        </h1>
+        <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+          Accès direct aux installateurs officiels vérifiés (.apk, .exe, .msi, .zip) hébergés sur une infrastructure haute disponibilité sans publicité intrusive.
+        </p>
       </div>
 
-      <div class="flex gap-2 flex-wrap w-full md:w-auto">
-        <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white">Rehetra</button>
-        <button onclick="setFilter('APK')" data-filter="APK" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Android APK</button>
-        <button onclick="setFilter('Logiciel')" data-filter="Logiciel" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Logiciel PC</button>
+      <!-- Barre de recherche et onglets de catégories -->
+      <div class="mt-6 flex flex-col md:flex-row gap-3.5 justify-between items-stretch md:items-center">
+        <div class="relative flex-1 max-w-md">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input id="searchInput" type="text" oninput="renderApps()" placeholder="Rechercher une application, un logiciel, une version..."
+            class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="setFilter('all')" data-filter="all" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>Tous (<span id="countAll">0</span>)</span>
+          </button>
+          <button onclick="setFilter('APK')" data-filter="APK" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700/60 transition flex items-center gap-2">
+            <i class="fa-brands fa-android text-emerald-400"></i>
+            <span>Android APK (<span id="countAPK">0</span>)</span>
+          </button>
+          <button onclick="setFilter('Logiciel')" data-filter="Logiciel" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700/60 transition flex items-center gap-2">
+            <i class="fa-brands fa-windows text-cyan-400"></i>
+            <span>Logiciels PC (<span id="countPC">0</span>)</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Lisitry ny Rindrambaiko (Foana amin'ny voalohany) -->
-  <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-1">
-    <div id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  <!-- ===================================================================== -->
+  <!-- GRILLE DU CATALOGUE D'APPLICATIONS ET LOGICIELS                       -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 pb-14 flex-1">
+    <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-    <!-- Hafatra rehefa mbola tsy misy na inona na inona -->
-    <div id="emptyState" class="text-center py-20 glass rounded-2xl border border-dashed border-slate-700">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-800/80 flex items-center justify-center text-slate-400 text-2xl">
+    <!-- État vide professionnel -->
+    <div id="emptyState" class="hidden text-center py-20 px-4 glass-panel rounded-3xl border border-dashed border-slate-700/80">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-slate-400 text-2xl">
         <i class="fa-solid fa-box-open"></i>
       </div>
-      <h2 class="text-lg font-semibold text-slate-200">Mbola tsy misy APK na Logiciel nampidirina</h2>
-      <p class="text-sm text-slate-400 mt-1 max-w-md mx-auto">
-        Hisy eto ireo rindrambaiko sy fampiharana rehetra vantany vao ampidirin'ny mpitantana.
+      <h2 class="text-lg font-bold text-white" id="emptyTitle">Aucun logiciel disponible pour le moment</h2>
+      <p class="text-sm text-slate-400 mt-1.5 max-w-md mx-auto" id="emptySubtitle">
+        Le catalogue est actuellement vide. Les applications ajoutées par l'administrateur apparaîtront automatiquement ici.
       </p>
+      <div id="emptyAdminAction" class="hidden mt-5">
+        <button onclick="openFormModal()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow-lg transition inline-flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i> Ajouter votre premier APK ou Logiciel
+        </button>
+      </div>
     </div>
   </main>
 
-  <!-- Modal Hiditra Admin (TSY misy soratra mampiseho mot de passe) -->
-  <div id="loginModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center z-50 p-4">
-    <div class="glass max-w-sm w-full rounded-2xl p-6 shadow-2xl">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-base font-bold text-white"><i class="fa-solid fa-shield-halved text-emerald-400 mr-2"></i>Hiditra Admin</h3>
-        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+  <!-- ===================================================================== -->
+  <!-- PIED DE PAGE                                                          -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/60 py-6 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>&copy; 2026 <strong class="text-slate-200">AMS Software Store</strong>. Tous droits réservés.</span>
       </div>
+      <div>
+        Hébergement haute vitesse via GitHub Releases &bull; Téléchargements directs sécurisés
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL : CONNEXION ADMINISTRATEUR (Aucun indice de mot de passe affiché)-->
+  <!-- ===================================================================== -->
+  <div id="loginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="glass-panel max-w-sm w-full rounded-2xl p-6 shadow-2xl border border-slate-700">
+      <div class="flex justify-between items-center mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Authentification Admin</h3>
+        </div>
+        <button onclick="closeLoginModal()" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
       <form onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs text-slate-300 mb-1.5">Tenimiafina (Mot de passe)</label>
-          <input id="adminPasswordInput" type="password" required placeholder="Ampidiro ny tenimiafina..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          <label for="adminPasswordInput" class="block text-xs font-semibold text-slate-300 mb-1.5">
+            Mot de passe administrateur
+          </label>
+          <input id="adminPasswordInput" type="password" required autocomplete="current-password" placeholder="Entrez votre mot de passe..."
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500 transition" />
         </div>
-        <p id="loginError" class="text-xs text-rose-400 hidden">Diso ny tenimiafina nampidirinao.</p>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">
-          Hiditra
+
+        <div id="loginError" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs text-rose-300 flex items-center gap-2">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>Mot de passe incorrect. Veuillez réessayer.</span>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/20 transition">
+          Accéder au panneau de gestion
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Modal Hampiditra APK / Logiciel -->
-  <div id="addModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center z-50 p-4">
-    <div class="glass max-w-lg w-full rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="text-base font-bold text-white">Ampidiro APK na Logiciel Vaovao</h3>
-        <button onclick="closeAddModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <form onsubmit="handleAddApp(event)" class="space-y-3.5">
-        <div>
-          <label class="block text-xs text-slate-300 mb-1">Anaran'ny rindrambaiko *</label>
-          <input id="appName" type="text" required placeholder="Ohatra: DevisBTP Pro"
-            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+  <!-- ===================================================================== -->
+  <!-- MODAL : AJOUTER OU MODIFIER UN APK / LOGICIEL                         -->
+  <!-- ===================================================================== -->
+  <div id="formModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="glass-panel max-w-lg w-full rounded-2xl p-6 shadow-2xl border border-slate-700 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-5 pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+            <i class="fa-solid fa-cube"></i>
+          </div>
+          <h3 id="formModalTitle" class="text-base font-bold text-white">Ajouter un APK ou Logiciel</h3>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <button onclick="closeFormModal()" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveApp(event)" class="space-y-4">
+        <input type="hidden" id="editAppId" value="" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nom du logiciel ou de l'application *</label>
+          <input id="appName" type="text" required placeholder="Ex : DevisBTP Pro"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-xs text-slate-300 mb-1">Karazany *</label>
-            <select id="appCategory" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
-              <option value="APK">Android APK</option>
-              <option value="Logiciel">Logiciel PC</option>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Catégorie *</label>
+            <select id="appCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+              <option value="APK">Android APK (.apk)</option>
+              <option value="Logiciel">Logiciel PC (.exe / .msi / .zip)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs text-slate-300 mb-1">Version *</label>
-            <input id="appVersion" type="text" required placeholder="v1.0.0"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Version *</label>
+            <input id="appVersion" type="text" required placeholder="Ex : v1.0.0"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-xs text-slate-300 mb-1">Haben'ny rakitra *</label>
-            <input id="appSize" type="text" required placeholder="Ohatra: 25 Mo"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Taille du fichier *</label>
+            <input id="appSize" type="text" required placeholder="Ex : 28 Mo"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
           </div>
           <div>
-            <label class="block text-xs text-slate-300 mb-1">Rafitra (OS)</label>
-            <input id="appOS" type="text" placeholder="Android 8+ / Windows 10-11"
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Système requis (OS) *</label>
+            <input id="appOS" type="text" required placeholder="Ex : Android 8.0+ ou Windows 10/11"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500" />
           </div>
         </div>
+
         <div>
-          <label class="block text-xs text-slate-300 mb-1">Rohy fampidinana mivantana (GitHub Releases URL) *</label>
-          <input id="appUrl" type="url" required placeholder="https://github.com/.../releases/download/..."
-            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Lien direct de téléchargement (GitHub Releases) *</label>
+          <input id="appUrl" type="url" required placeholder="https://github.com/utilisateur/depot/releases/download/v1.0/fichier.apk"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500 font-mono text-xs" />
+          <p class="text-[11px] text-slate-400 mt-1">
+            Collez l'adresse du lien copiée depuis la section <strong>Assets</strong> de votre Release GitHub.
+          </p>
         </div>
+
         <div>
-          <label class="block text-xs text-slate-300 mb-1">Famaritana fohy</label>
-          <textarea id="appDesc" rows="2" placeholder="Inona no asan'ity rindrambaiko ity..."
-            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white"></textarea>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Description détaillée</label>
+          <textarea id="appDesc" rows="3" placeholder="Présentez brièvement les fonctionnalités principales du logiciel..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
         </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-sm">Aoka ihany</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold">Tehirizo</button>
+
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-800">
+          <button type="button" onclick="closeFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition">
+            Annuler
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/20 transition">
+            Enregistrer dans le catalogue
+          </button>
         </div>
       </form>
     </div>
   </div>
 
-  <footer class="border-t border-slate-800/80 py-5 text-center text-xs text-slate-500">
-    &copy; 2026 AMS Software Store — Rindrambaiko sy APK Maimaim-poana
-  </footer>
+  <!-- ===================================================================== -->
+  <!-- MODAL : GUIDE DE PUBLICATION GLOBALE (catalogue.json -> GitHub Pages) -->
+  <!-- ===================================================================== -->
+  <div id="publishGuideModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="glass-panel max-w-xl w-full rounded-2xl p-6 shadow-2xl border border-slate-700 max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <h3 class="text-base font-bold text-white">Rendre vos ajouts visibles à tous les visiteurs</h3>
+        </div>
+        <button onclick="closePublishGuideModal()" class="w-8 h-8 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
+      <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+          <p class="font-semibold text-white mb-1">Pourquoi cette étape est-elle nécessaire ?</p>
+          <p class="text-slate-400 text-xs">
+            Votre site est hébergé gratuitement sur <strong>GitHub Pages</strong> (un hébergement statique sans base de données payante). Lorsque vous ajoutez un logiciel ici, il est sauvegardé immédiatement sur votre ordinateur (<code class="text-emerald-400">localStorage</code>). Pour que <strong>tous les internautes</strong> (sur téléphone ou autre PC) le voient aussi, il suffit de mettre à jour le fichier <code class="text-cyan-400">catalogue.json</code> sur GitHub.
+          </p>
+        </div>
+
+        <ol class="space-y-3">
+          <li class="flex gap-3">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <strong class="text-white">Ajoutez tous vos APK et Logiciels</strong> via le bouton <span class="text-emerald-400 font-semibold">+ Ajouter un logiciel</span>. Vérifiez qu'ils apparaissent bien à l'écran.
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 rounded-full bg-cyan-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <strong class="text-white">Téléchargez le fichier catalogue.json</strong> en cliquant sur le bouton <span class="text-cyan-400 font-semibold">Exporter JSON</span> ci-dessous.
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <strong class="text-white">Déposez catalogue.json sur GitHub :</strong> ouvrez votre dépôt GitHub &rarr; cliquez sur <strong>Add file</strong> &rarr; <strong>Upload files</strong> &rarr; glissez le fichier <code class="text-cyan-300">catalogue.json</code> (au même niveau que <code class="text-slate-200">index.html</code>) &rarr; cliquez sur <strong>Commit changes</strong>.
+            </div>
+          </li>
+        </ol>
+
+        <div class="pt-3 border-t border-slate-800 flex flex-wrap justify-between items-center gap-3">
+          <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-export"></i> Télécharger catalogue.json maintenant
+          </button>
+          <button onclick="closePublishGuideModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+            Compris
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE CONFIRMATION DE SUPPRESSION (Remplace confirm() natif)       -->
+  <!-- ===================================================================== -->
+  <div id="deleteModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="glass-panel max-w-sm w-full rounded-2xl p-6 shadow-2xl border border-slate-700">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-trash-can"></i>
+        </div>
+        <h3 class="text-base font-bold text-white">Supprimer ce logiciel ?</h3>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed mb-5">
+        Voulez-vous vraiment retirer <strong id="deleteAppName" class="text-white"></strong> de votre catalogue ? N'oubliez pas d'exporter ensuite le nouveau <code class="text-cyan-400">catalogue.json</code>.
+      </p>
+      <div class="flex justify-end gap-2.5">
+        <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+          Annuler
+        </button>
+        <button onclick="confirmDeleteApp()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+          Oui, supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICATION TOAST FLOTTANTE (Remplace alert() natif)                  -->
+  <!-- ===================================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIQUE JAVASCRIPT                                                    -->
+  <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // ANDALANA MISY NY MOT DE PASSE (Soloinao izay tenimiafina tianao eto)
+    // MOT DE PASSE ADMINISTRATEUR (Modifiez la valeur ci-dessous selon votre choix)
     // =========================================================================
-    const ADMIN_PASS = "MAS@arS2002";
+    const ADMIN_PASS = "admin2026";
+
+    // Clé de stockage local persistant pour que les ajouts restent visibles après actualisation
+    const STORAGE_KEY = "ams_software_store_catalogue_v1";
 
     let apps = [];
     let currentFilter = "all";
-    let isAdmin = sessionStorage.getItem("ams_admin") === "true";
+    let isAdmin = sessionStorage.getItem("ams_admin_authenticated") === "true";
+    let pendingDeleteId = null;
 
-    async function initStore() {
-      updateAdminUI();
-      try {
-        const res = await fetch("catalogue.json?t=" + Date.now());
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data)) {
-            apps = data;
-            localStorage.setItem("ams_apps_cache", JSON.stringify(apps));
-            renderApps();
-            return;
-          }
-        }
-      } catch (e) {}
+    /**
+     * Affiche une notification visuelle élégante en bas à droite
+     */
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const styles = {
+        success: "bg-emerald-950/95 border-emerald-500/50 text-emerald-200",
+        info: "bg-cyan-950/95 border-cyan-500/50 text-cyan-200",
+        warning: "bg-amber-950/95 border-amber-500/50 text-amber-200"
+      };
+      const icons = {
+        success: "fa-circle-check text-emerald-400",
+        info: "fa-circle-info text-cyan-400",
+        warning: "fa-triangle-exclamation text-amber-400"
+      };
 
-      const saved = localStorage.getItem("ams_apps_cache");
-      apps = saved ? JSON.parse(saved) : [];
-      renderApps();
+      toast.className = `pointer-events-auto p-3.5 rounded-xl border shadow-xl backdrop-blur-md text-xs font-medium flex items-start gap-2.5 transition-all duration-300 ${styles[type] || styles.success}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.success} mt-0.5 text-sm"></i>
+        <span class="leading-relaxed">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 4500);
     }
 
+    /**
+     * Sauvegarde immédiate du catalogue dans localStorage
+     */
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+      } catch (err) {
+        console.error("Erreur lors de la sauvegarde locale :", err);
+      }
+    }
+
+    /**
+     * Initialisation au chargement de la page :
+     * 1. Charge les données locales sauvegardées (localStorage) pour un affichage immédiat
+     * 2. Vérifie s'il existe un fichier distant catalogue.json non vide sur GitHub Pages
+     */
+    async function initStore() {
+      updateAdminUI();
+
+      // 1. Lecture immédiate du cache localStorage
+      let localApps = [];
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            localApps = parsed;
+          }
+        }
+      } catch (e) {
+        localApps = [];
+      }
+
+      apps = localApps;
+      renderApps();
+
+      // 2. Synchronisation avec catalogue.json sur le serveur (si présent et non vide)
+      try {
+        const response = await fetch("catalogue.json?v=" + Date.now(), { cache: "no-store" });
+        if (response.ok) {
+          const remoteData = await response.json();
+          // On ne remplace les données locales non vides que si le fichier distant contient des éléments
+          // et que l'administrateur n'a pas de modifications locales plus récentes en cours
+          if (Array.isArray(remoteData) && remoteData.length > 0 && !isAdmin) {
+            apps = remoteData;
+            saveToLocalStorage();
+            renderApps();
+          } else if (Array.isArray(remoteData) && remoteData.length > 0 && apps.length === 0) {
+            apps = remoteData;
+            saveToLocalStorage();
+            renderApps();
+          }
+        }
+      } catch (e) {
+        // Aucun fichier catalogue.json distant trouvé : fonctionnement normal sur localStorage
+      }
+    }
+
+    /**
+     * Met à jour l'interface selon le statut de connexion Admin
+     */
     function updateAdminUI() {
       document.getElementById("btnAdminLogin").classList.toggle("hidden", isAdmin);
       document.getElementById("adminControls").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminWorkflowBanner").classList.toggle("hidden", !isAdmin);
+      document.getElementById("emptyAdminAction").classList.toggle("hidden", !isAdmin);
       renderApps();
     }
 
+    // --- Gestion de la connexion Admin ---
     function openLoginModal() {
       document.getElementById("adminPasswordInput").value = "";
       document.getElementById("loginError").classList.add("hidden");
       document.getElementById("loginModal").classList.replace("hidden", "flex");
+      setTimeout(() => document.getElementById("adminPasswordInput").focus(), 50);
     }
+
     function closeLoginModal() {
       document.getElementById("loginModal").classList.replace("flex", "hidden");
     }
 
-    function handleLogin(e) {
-      e.preventDefault();
-      const val = document.getElementById("adminPasswordInput").value;
-      if (val === ADMIN_PASS) {
+    function handleLogin(event) {
+      event.preventDefault();
+      const inputPass = document.getElementById("adminPasswordInput").value;
+      if (inputPass === ADMIN_PASS) {
         isAdmin = true;
-        sessionStorage.setItem("ams_admin", "true");
+        sessionStorage.setItem("ams_admin_authenticated", "true");
         closeLoginModal();
         updateAdminUI();
+        showToast("Connexion administrateur réussie.", "success");
       } else {
         document.getElementById("loginError").classList.remove("hidden");
       }
@@ -220,111 +595,275 @@
 
     function logoutAdmin() {
       isAdmin = false;
-      sessionStorage.removeItem("ams_admin");
+      sessionStorage.removeItem("ams_admin_authenticated");
       updateAdminUI();
+      showToast("Vous êtes déconnecté du mode administrateur.", "info");
     }
 
-    function openAddModal() {
-      document.getElementById("addModal").classList.replace("hidden", "flex");
-    }
-    function closeAddModal() {
-      document.getElementById("addModal").classList.replace("flex", "hidden");
+    // --- Gestion Ajout / Modification ---
+    function openFormModal(appId = null) {
+      const form = document.getElementById("formModal").querySelector("form");
+      form.reset();
+      document.getElementById("editAppId").value = "";
+
+      if (appId) {
+        const item = apps.find(a => a.id === appId);
+        if (item) {
+          document.getElementById("formModalTitle").textContent = "Modifier le logiciel";
+          document.getElementById("editAppId").value = item.id;
+          document.getElementById("appName").value = item.name;
+          document.getElementById("appCategory").value = item.category;
+          document.getElementById("appVersion").value = item.version;
+          document.getElementById("appSize").value = item.size;
+          document.getElementById("appOS").value = item.os || "";
+          document.getElementById("appUrl").value = item.url;
+          document.getElementById("appDesc").value = item.desc || "";
+        }
+      } else {
+        document.getElementById("formModalTitle").textContent = "Ajouter un APK ou Logiciel";
+      }
+
+      document.getElementById("formModal").classList.replace("hidden", "flex");
     }
 
-    function handleAddApp(e) {
-      e.preventDefault();
-      const newItem = {
-        id: Date.now().toString(),
+    function closeFormModal() {
+      document.getElementById("formModal").classList.replace("flex", "hidden");
+    }
+
+    function handleSaveApp(event) {
+      event.preventDefault();
+      const editId = document.getElementById("editAppId").value;
+      const appData = {
+        id: editId || "app_" + Date.now(),
         name: document.getElementById("appName").value.trim(),
         category: document.getElementById("appCategory").value,
         version: document.getElementById("appVersion").value.trim(),
         size: document.getElementById("appSize").value.trim(),
-        os: document.getElementById("appOS").value.trim() || "Windows / Android",
+        os: document.getElementById("appOS").value.trim() || (document.getElementById("appCategory").value === "APK" ? "Android 8.0+" : "Windows 10 / 11"),
         url: document.getElementById("appUrl").value.trim(),
-        desc: document.getElementById("appDesc").value.trim() || "Rindrambaiko maimaim-poana azo sintonina mivantana."
+        desc: document.getElementById("appDesc").value.trim() || "Téléchargement direct et sécurisé depuis le dépôt officiel AMS."
       };
-      apps.unshift(newItem);
-      localStorage.setItem("ams_apps_cache", JSON.stringify(apps));
-      e.target.reset();
-      closeAddModal();
+
+      if (editId) {
+        const index = apps.findIndex(a => a.id === editId);
+        if (index !== -1) apps[index] = appData;
+        showToast(`« ${appData.name} » a été mis à jour. Cliquez sur « Exporter JSON » pour publier sur GitHub.`, "success");
+      } else {
+        apps.unshift(appData);
+        showToast(`« ${appData.name} » ajouté ! Pensez à cliquer sur « Exporter JSON » pour le rendre visible à tous.`, "success");
+      }
+
+      // Réinitialisation du filtre sur "Tous" pour garantir que l'élément ajouté est immédiatement visible
+      currentFilter = "all";
+      document.getElementById("searchInput").value = "";
+      updateFilterButtonsUI();
+
+      // Sauvegarde immédiate et affichage instantané
+      saveToLocalStorage();
+      closeFormModal();
       renderApps();
     }
 
-    function deleteApp(id) {
-      if (!confirm("Hofafana tokoa ve ity rindrambaiko ity?")) return;
-      apps = apps.filter(a => a.id !== id);
-      localStorage.setItem("ams_apps_cache", JSON.stringify(apps));
-      renderApps();
+    // --- Gestion Suppression ---
+    function openDeleteModal(id) {
+      const item = apps.find(a => a.id === id);
+      if (!item) return;
+      pendingDeleteId = id;
+      document.getElementById("deleteAppName").textContent = item.name;
+      document.getElementById("deleteModal").classList.replace("hidden", "flex");
     }
 
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById("deleteModal").classList.replace("flex", "hidden");
+    }
+
+    function confirmDeleteApp() {
+      if (!pendingDeleteId) return;
+      apps = apps.filter(a => a.id !== pendingDeleteId);
+      saveToLocalStorage();
+      closeDeleteModal();
+      renderApps();
+      showToast("Logiciel supprimé. Pensez à exporter le nouveau catalogue.json.", "warning");
+    }
+
+    // --- Exportation JSON pour GitHub Pages ---
     function exportJSON() {
-      const blob = new Blob([JSON.stringify(apps, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "catalogue.json";
-      a.click();
+      const jsonString = JSON.stringify(apps, null, 2);
+      const blob = new Blob([jsonString], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "catalogue.json";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast("Fichier « catalogue.json » téléchargé ! Envoyez-le maintenant dans votre dépôt GitHub.", "info");
     }
 
-    function setFilter(cat) {
-      currentFilter = cat;
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        const active = btn.dataset.filter === cat;
-        btn.className = active
-          ? "filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 text-white"
-          : "filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
-      });
+    // --- Guide de publication ---
+    function openPublishGuideModal() {
+      document.getElementById("publishGuideModal").classList.replace("hidden", "flex");
+    }
+
+    function closePublishGuideModal() {
+      document.getElementById("publishGuideModal").classList.replace("flex", "hidden");
+    }
+
+    // --- Filtres et Recherche ---
+    function setFilter(category) {
+      currentFilter = category;
+      updateFilterButtonsUI();
       renderApps();
     }
 
+    function resetAllFilters(event) {
+      if (event) event.preventDefault();
+      currentFilter = "all";
+      document.getElementById("searchInput").value = "";
+      updateFilterButtonsUI();
+      renderApps();
+    }
+
+    function updateFilterButtonsUI() {
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const isActive = btn.dataset.filter === currentFilter;
+        if (isActive) {
+          btn.className = "filter-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white shadow-sm transition flex items-center gap-2";
+        } else {
+          btn.className = "filter-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-300 hover:bg-slate-700 border border-slate-700/60 transition flex items-center gap-2";
+        }
+      });
+    }
+
+    /**
+     * Échappement HTML sécurisé pour éviter toute injection XSS
+     */
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /**
+     * Rendu dynamique des cartes d'applications et compteurs
+     */
     function renderApps() {
-      const q = document.getElementById("searchInput").value.toLowerCase();
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
       const grid = document.getElementById("appsGrid");
-      const empty = document.getElementById("emptyState");
+      const emptyState = document.getElementById("emptyState");
+
+      // Mise à jour des compteurs par catégorie
+      document.getElementById("countAll").textContent = apps.length;
+      document.getElementById("countAPK").textContent = apps.filter(a => a.category === "APK").length;
+      document.getElementById("countPC").textContent = apps.filter(a => a.category === "Logiciel").length;
 
       const filtered = apps.filter(item => {
-        const matchCat = currentFilter === "all" || item.category === currentFilter;
-        const matchSearch = item.name.toLowerCase().includes(q) || (item.desc && item.desc.toLowerCase().includes(q));
-        return matchCat && matchSearch;
+        const matchesCategory = currentFilter === "all" || item.category === currentFilter;
+        const matchesSearch =
+          item.name.toLowerCase().includes(query) ||
+          (item.desc && item.desc.toLowerCase().includes(query)) ||
+          (item.version && item.version.toLowerCase().includes(query));
+        return matchesCategory && matchesSearch;
       });
 
       if (filtered.length === 0) {
         grid.innerHTML = "";
-        empty.classList.remove("hidden");
+        emptyState.classList.remove("hidden");
+        if (apps.length > 0) {
+          document.getElementById("emptyTitle").textContent = "Aucun résultat trouvé";
+          document.getElementById("emptySubtitle").textContent = "Aucun logiciel ne correspond à votre recherche ou au filtre sélectionné.";
+        } else {
+          document.getElementById("emptyTitle").textContent = "Aucun logiciel disponible pour le moment";
+          document.getElementById("emptySubtitle").textContent = "Le catalogue est actuellement vide. Les applications ajoutées par l'administrateur apparaîtront automatiquement ici.";
+        }
         return;
       }
 
-      empty.classList.add("hidden");
-      grid.innerHTML = filtered.map(item => `
-        <div class="glass rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/40 transition">
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-3">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl ${item.category === 'APK' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-cyan-500/20 text-cyan-400'} flex items-center justify-center text-xl">
-                  <i class="fa-brands ${item.category === 'APK' ? 'fa-android' : 'fa-windows'}"></i>
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map(item => {
+        const isAPK = item.category === "APK";
+        const iconBg = isAPK
+          ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+          : "bg-cyan-500/15 text-cyan-400 border-cyan-500/30";
+        const iconClass = isAPK ? "fa-brands fa-android" : "fa-brands fa-windows";
+        const badgeLabel = isAPK ? "Android APK" : "Logiciel PC";
+
+        return `
+          <article class="app-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <!-- En-tête de la carte -->
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-12 h-12 rounded-2xl border ${iconBg} flex items-center justify-center text-2xl shrink-0 shadow-inner">
+                    <i class="${iconClass}"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-bold text-white text-base truncate" title="${escapeHTML(item.name)}">
+                      ${escapeHTML(item.name)}
+                    </h3>
+                    <div class="flex items-center gap-2 mt-1 flex-wrap">
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${isAPK ? 'bg-emerald-500/15 text-emerald-300' : 'bg-cyan-500/15 text-cyan-300'}">
+                        ${badgeLabel}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                        ${escapeHTML(item.version)}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <h3 class="font-bold text-white text-base leading-snug">${item.name}</h3>
-                  <span class="text-xs text-slate-400">${item.category} &bull; ${item.version}</span>
-                </div>
+
+                <!-- Boutons Éditer / Supprimer (Admin uniquement) -->
+                ${isAdmin ? `
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="openFormModal('${escapeHTML(item.id)}')" title="Modifier" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center text-xs border border-slate-700 transition">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button onclick="openDeleteModal('${escapeHTML(item.id)}')" title="Supprimer" class="w-8 h-8 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 flex items-center justify-center text-xs border border-rose-500/30 transition">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                ` : ''}
               </div>
-              ${isAdmin ? `<button onclick="deleteApp('${item.id}')" title="Hamafa" class="text-rose-400 hover:text-rose-300 text-xs px-2 py-1 rounded bg-rose-500/10"><i class="fa-solid fa-trash"></i></button>` : ''}
+
+              <!-- Description -->
+              <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed line-clamp-3 mb-4">
+                ${escapeHTML(item.desc)}
+              </p>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed mb-4">${item.desc}</p>
-          </div>
-          <div class="pt-3 border-t border-slate-800 flex items-center justify-between">
-            <div class="text-xs text-slate-400">
-              <span><i class="fa-solid fa-hard-drive mr-1"></i>${item.size}</span>
+
+            <!-- Pied de la carte : Badges Taille / OS et Bouton Télécharger -->
+            <div class="pt-3.5 border-t border-slate-800/90 flex items-center justify-between gap-3">
+              <div class="flex flex-col gap-1 text-[11px] text-slate-400 min-w-0">
+                <span class="flex items-center gap-1.5 truncate">
+                  <i class="fa-solid fa-hard-drive text-slate-500"></i>
+                  <strong class="text-slate-300 font-medium">${escapeHTML(item.size)}</strong>
+                </span>
+                <span class="flex items-center gap-1.5 truncate">
+                  <i class="fa-solid fa-microchip text-slate-500"></i>
+                  <span>${escapeHTML(item.os)}</span>
+                </span>
+              </div>
+
+              <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 transition flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-download"></i>
+                <span>Télécharger</span>
+              </a>
             </div>
-            <a href="${item.url}" target="_blank" rel="noopener"
-              class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-download"></i> Sintona
-            </a>
-          </div>
-        </div>
-      `).join("");
+          </article>
+        `;
+      }).join("");
     }
 
-    initStore();
+    // Lancement au chargement complet de la page
+    window.addEventListener("DOMContentLoaded", initStore);
   </script>
 </body>
 </html>
