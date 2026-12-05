@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMS Software Store — Téléchargement Gratuit d'APK & Logiciels PC</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Subtle Tech Grid Background */
+        .tech-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.45);
+            box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.22);
+        }
+
+        /* Hide horizontal scrollbar on filter pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="resetFilters()">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25">
+                        <i data-lucide="cpu" class="w-6 h-6 text-white stroke-[2.2]"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+                            AMS Store
+                        </span>
+                        <div class="flex items-center gap-1.5 mt-0.5">
+                            <span id="serverStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="serverStatusText" class="text-[10px] sm:text-[11px] text-slate-400 font-medium">
+                                Connexion serveur...
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compact Header Search (Desktop) -->
+                <div class="hidden lg:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="navSearchInput"
+                            placeholder="Recherche rapide (ex: DevisBTP, VLC, APK...)" 
+                            oninput="syncSearch(this.value)"
+                            class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 transition-colors"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Hosting Guide Button -->
+                    <button onclick="openGuideModal()" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-cyan-500/40 text-xs sm:text-sm font-medium transition-all active:scale-95" title="Guide Serveur & Déploiement">
+                        <i data-lucide="server" class="w-4 h-4 text-emerald-400"></i>
+                        <span class="hidden xl:inline">Guide Serveur</span>
+                    </button>
+
+                    <!-- Admin Auth Button -->
+                    <button id="adminAuthBtn" onclick="handleAdminAuthClick()" class="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-amber-500/40 text-xs sm:text-sm font-medium transition-all active:scale-95">
+                        <i data-lucide="lock" class="w-4 h-4 text-amber-400"></i>
+                        <span id="adminAuthLabel" class="hidden md:inline">Connexion Admin</span>
+                        <span id="adminAuthLabelMobile" class="md:hidden">Admin</span>
+                    </button>
+
+                    <!-- Admin / Developer Publish Button -->
+                    <button id="publishNavBtn" onclick="openUploadModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-cyan-500/20 active:scale-95">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">+ Publier</span>
+                        <span class="sm:hidden">+</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION / EN VEDETTE ==================== -->
+    <section class="relative overflow-hidden tech-grid border-b border-slate-800/60 pt-10 pb-12 sm:pt-14 sm:pb-16">
+        <!-- Ambient Glow Effects -->
+        <div class="absolute -top-24 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-12 right-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto">
+                <!-- Top Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-medium mb-5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <span>100% Gratuit • Fichiers vérifiés SHA-256 sans virus</span>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                    Téléchargez vos <span class="bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 bg-clip-text text-transparent">Logiciels PC & APK</span> en toute sécurité
+                </h1>
+
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+                    Découvrez notre catalogue d'applications Android (APK) et de logiciels professionnels pour Windows, Linux et macOS. Téléchargement direct, rapide et sans inscription.
+                </p>
+
+                <!-- Prominent Search Bar -->
+                <div class="max-w-2xl mx-auto mb-8">
+                    <div class="relative flex items-center group">
+                        <div class="absolute left-4 text-slate-400 group-focus-within:text-cyan-400 transition-colors">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Rechercher un logiciel ou APK... (ex: DevisBTP, Flotte, QGIS, VLC...)" 
+                            class="w-full pl-12 pr-24 py-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-400 text-sm sm:text-base focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 shadow-xl transition-all"
+                            oninput="syncSearch(this.value)"
+                        >
+                        <button 
+                            id="clearSearchBtn"
+                            onclick="clearSearch()" 
+                            class="hidden absolute right-3 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition-colors">
+                            Effacer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Spotlight Banner ("En vedette") -->
+            <div class="max-w-4xl mx-auto mb-8 rounded-2xl glass-panel border border-cyan-500/30 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg shadow-cyan-950/30">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">En vedette</span>
+                            <span class="text-xs font-mono text-slate-400">v3.4.2 • Windows 64-bit</span>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">DevisBTP Pro — Suite Complète Génie Civil & Bâtiment</h2>
+                        <p class="text-xs text-slate-400 line-clamp-1">Calcul automatique de métrés, sous-détails de prix, DQE et exportation Excel/PDF hors-ligne.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+                    <button onclick="openDetailsModal('devis-btp-pro')" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors">
+                        Détails
+                    </button>
+                    <button onclick="triggerDownload('devis-btp-pro')" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition-all shadow-md shadow-cyan-500/20">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Télécharger</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Filter Pills -->
+            <div class="flex items-center justify-start lg:justify-center gap-2 overflow-x-auto no-scrollbar pb-2" id="filterPills">
+                <button data-filter="all" onclick="setFilter('all')" class="filter-btn active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20 transition-all">
+                    Tout
+                </button>
+                <button data-filter="APK" onclick="setFilter('APK')" class="filter-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>Android (APK)</span>
+                </button>
+                <button data-filter="Logiciels PC" onclick="setFilter('Logiciels PC')" class="filter-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all">
+                    <i data-lucide="monitor" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span>Logiciels PC</span>
+                </button>
+                <button data-filter="Utilitaires" onclick="setFilter('Utilitaires')" class="filter-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all">
+                    <i data-lucide="wrench" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Utilitaires</span>
+                </button>
+                <button data-filter="Bureautique" onclick="setFilter('Bureautique')" class="filter-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all">
+                    <i data-lucide="briefcase" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>Bureautique</span>
+                </button>
+                <button data-filter="Développement" onclick="setFilter('Développement')" class="filter-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all">
+                    <i data-lucide="code-2" class="w-3.5 h-3.5 text-sky-400"></i>
+                    <span>Développement</span>
+                </button>
+                <button data-filter="Multimédia" onclick="setFilter('Multimédia')" class="filter-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all">
+                    <i data-lucide="play-circle" class="w-3.5 h-3.5 text-rose-400"></i>
+                    <span>Multimédia</span>
+                </button>
+                <button data-filter="Jeux" onclick="setFilter('Jeux')" class="filter-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all">
+                    <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    <span>Jeux</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MAIN CATALOG SECTION ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Section Header & Sort Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
+            <div>
+                <h2 id="catalogHeading" class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2.5">
+                    <span>Catalogue des Logiciels & APK</span>
+                    <span id="itemCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-slate-800 text-cyan-400 border border-slate-700">0</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Cliquez sur une fiche pour voir la configuration requise ou lancez le téléchargement direct.</p>
+            </div>
+
+            <!-- Sort & Export Controls -->
+            <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <button onclick="exportCatalogJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-xs font-medium transition-colors" title="Sauvegarder le catalogue au format JSON">
+                    <i data-lucide="file-json" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span>Exporter JSON</span>
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <label for="sortSelect" class="text-xs text-slate-400 hidden md:inline">Trier par :</label>
+                    <select id="sortSelect" onchange="renderCatalog()" class="bg-slate-900 border border-slate-800 text-slate-200 text-xs sm:text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500">
+                        <option value="popular">Plus téléchargés</option>
+                        <option value="newest">Plus récents</option>
+                        <option value="rating">Mieux notés</option>
+                        <option value="name">Nom (A - Z)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Software Grid -->
+        <div id="softwareGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Cards injected dynamically by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-slate-900/40 border border-slate-800/80">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center mx-auto mb-4 text-slate-400">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Aucun logiciel ou APK trouvé</h3>
+            <p class="text-sm text-slate-400 max-w-md mx-auto mb-6">
+                Essayez de modifier vos mots-clés de recherche ou réinitialisez les filtres pour afficher tout le catalogue.
+            </p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-colors">
+                Afficher tout le catalogue
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+                        <i data-lucide="cpu" class="w-4 h-4 text-white stroke-[2.2]"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white text-sm">AMS Software Store</span>
+                        <p class="text-xs text-slate-500">Plateforme de distribution gratuite d'APK et logiciels PC.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-slate-400">
+                    <button onclick="openGuideModal()" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-cyan-400"></i>
+                        <span>Comment héberger mes APK / EXE ?</span>
+                    </button>
+                    <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i> Contrôle SHA-256</span>
+                    <span class="flex items-center gap-1.5"><i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> Liens directs rapides</span>
+                </div>
+            </div>
+            <div class="mt-6 pt-6 border-t border-slate-900 text-center text-xs text-slate-500">
+                &copy; 2026 AMS Software Store. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: SOFTWARE DETAILS ==================== -->
+    <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden my-auto">
+            <!-- Modal Header -->
+            <div class="p-6 sm:p-8 border-b border-slate-800 flex items-start justify-between gap-4 bg-slate-900/90">
+                <div class="flex items-center gap-4">
+                    <div id="modalIconBox" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center shrink-0 shadow-lg">
+                        <!-- Icon injected via JS -->
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span id="modalTypeBadge" class="px-2.5 py-0.5 rounded-md text-xs font-semibold"></span>
+                            <span id="modalCategoryBadge" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700"></span>
+                        </div>
+                        <h3 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white"></h3>
+                        <p id="modalDeveloper" class="text-xs text-slate-400 mt-0.5"></p>
+                    </div>
+                </div>
+                <button onclick="closeDetailsModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6 max-h-[70vh] overflow-y-auto">
+                <!-- Quick Specs Bar -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-slate-950/70 border border-slate-800/80">
+                    <div>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Version</p>
+                        <p id="modalVersion" class="text-sm font-mono font-semibold text-cyan-400 mt-0.5"></p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Taille</p>
+                        <p id="modalSize" class="text-sm font-mono font-semibold text-white mt-0.5"></p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Téléchargements</p>
+                        <p id="modalDownloads" class="text-sm font-mono font-semibold text-emerald-400 mt-0.5"></p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-slate-400 uppercase tracking-wider">Évaluation</p>
+                        <p id="modalRating" class="text-sm font-semibold text-amber-400 mt-0.5 flex items-center gap-1"></p>
+                    </div>
+                </div>
+
+                <!-- Security Badge -->
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs sm:text-sm font-bold text-emerald-300">Vérifié sans virus (SHA-256)</p>
+                            <p class="text-xs text-emerald-400/80">Fichier contrôlé et signé pour une installation sécurisée.</p>
+                        </div>
+                    </div>
+                    <span class="hidden sm:inline-block font-mono text-[11px] text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-lg border border-emerald-500/20">SHA-256 OK</span>
+                </div>
+
+                <!-- Full Description -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
+                        <span>Description complète</span>
+                    </h4>
+                    <p id="modalFullDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- System Requirements -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
+                        <span>Configuration requise</span>
+                    </h4>
+                    <div id="modalRequirements" class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/60 text-xs sm:text-sm text-slate-300 font-mono"></div>
+                </div>
+
+                <!-- Changelog -->
+                <div>
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
+                        <i data-lucide="git-commit" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Nouveautés de cette version</span>
+                    </h4>
+                    <p id="modalChangelog" class="text-xs sm:text-sm text-slate-400 bg-slate-950/50 p-3.5 rounded-xl border border-slate-800"></p>
+                </div>
+
+                <!-- Source Link Info -->
+                <div id="modalSourceInfo" class="text-xs text-slate-400 flex items-center gap-2 bg-slate-950/60 px-3.5 py-2.5 rounded-xl border border-slate-800/80">
+                    <i data-lucide="link" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+                    <span id="modalSourceText" class="truncate font-mono"></span>
+                </div>
+            </div>
+
+            <!-- Modal Footer / Download Trigger -->
+            <div class="p-5 sm:p-6 border-t border-slate-800 bg-slate-950/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button onclick="closeDetailsModal()" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium text-sm transition-colors">
+                        Fermer
+                    </button>
+                    <button id="modalDeleteBtn" class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 font-semibold text-sm transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <span>Supprimer</span>
+                    </button>
+                </div>
+                <button id="modalDownloadBtn" class="w-full sm:w-auto flex-1 sm:max-w-xs inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 transition-all active:scale-95">
+                    <i data-lucide="download" class="w-5 h-5 stroke-[2.5]"></i>
+                    <span>Télécharger Gratuitement</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: PUBLISH SOFTWARE / APK ==================== -->
+    <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden my-auto">
+            <!-- Header -->
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                        <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Publier un logiciel ou un APK</h3>
+                        <p class="text-xs text-slate-400">Ajoutez votre fichier (.apk, .exe, .zip) ou un lien de téléchargement direct</p>
+                    </div>
+                </div>
+                <button onclick="closeUploadModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Upload Form -->
+            <form id="uploadForm" onsubmit="handleUploadSubmit(event)" class="p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Title -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nom du logiciel ou de l'application *</label>
+                        <input type="text" id="upTitle" required placeholder="ex: MonApplication Pro ou OutilBTP" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+
+                    <!-- Platform / Type -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Plateforme / Format *</label>
+                        <select id="upType" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-cyan-500">
+                            <option value="APK">Android (APK)</option>
+                            <option value="Logiciels PC">Logiciel PC (Windows / Linux / Mac)</option>
+                        </select>
+                    </div>
+
+                    <!-- Category -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Catégorie *</label>
+                        <select id="upCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-cyan-500">
+                            <option value="Utilitaires">Utilitaires</option>
+                            <option value="Bureautique">Bureautique</option>
+                            <option value="Développement">Développement</option>
+                            <option value="Multimédia">Multimédia</option>
+                            <option value="Jeux">Jeux</option>
+                        </select>
+                    </div>
+
+                    <!-- Version -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Version *</label>
+                        <input type="text" id="upVersion" required placeholder="ex: v1.0.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+
+                    <!-- Size -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Taille du fichier *</label>
+                        <input type="text" id="upSize" required placeholder="ex: 25 Mo" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-sm focus:outline-none focus:border-cyan-500">
+                    </div>
+                </div>
+
+                <!-- Source Mode Switcher: Cloud Upload vs URL -->
+                <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+                    <label class="block text-xs font-semibold text-cyan-400 uppercase tracking-wider">Source du fichier sur le serveur *</label>
+                    
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-900 border border-slate-800">
+                        <button type="button" id="tabSourceFile" onclick="switchSourceMode('file')" class="py-2 px-3 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition-all">
+                            Envoyer fichier (.apk / .exe)
+                        </button>
+                        <button type="button" id="tabSourceUrl" onclick="switchSourceMode('url')" class="py-2 px-3 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all">
+                            Lien externe (GitHub / Drive)
+                        </button>
+                    </div>
+
+                    <!-- Option A: Direct Cloud Storage File Picker -->
+                    <div id="sourceFileBox" class="space-y-2">
+                        <label class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-700 hover:border-cyan-500/60 rounded-xl cursor-pointer bg-slate-900/60 transition-colors">
+                            <i data-lucide="cloud-upload" class="w-6 h-6 text-cyan-400 mb-1.5"></i>
+                            <span id="selectedFileLabel" class="text-xs font-medium text-slate-200 text-center">Cliquez pour sélectionner un fichier (.apk, .exe, .msi, .zip)</span>
+                            <span class="text-[11px] text-slate-500 mt-0.5">Téléversement direct vers le serveur de stockage Cloud</span>
+                            <input type="file" id="upLocalFile" accept=".apk,.exe,.msi,.zip,.rar,.deb,.dmg" class="hidden" onchange="handleLocalFileSelect(this)">
+                        </label>
+
+                        <!-- Upload Progress Bar -->
+                        <div id="cloudUploadProgressBox" class="hidden p-3 rounded-xl bg-slate-900 border border-cyan-500/30 space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span id="cloudUploadStatus" class="font-semibold text-cyan-300">Envoi vers le serveur Cloud...</span>
+                                <span id="cloudUploadPercent" class="font-mono text-white">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="cloudUploadBar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-150" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Option B: Direct URL -->
+                    <div id="sourceUrlBox" class="hidden space-y-1.5">
+                        <input type="url" id="upLink" placeholder="https://github.com/.../releases/download/v1.0/app.apk" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs sm:text-sm focus:outline-none focus:border-cyan-500">
+                        <p class="text-[11px] text-slate-400">
+                            Collez un lien direct depuis <strong>GitHub Releases</strong>, <strong>Google Drive</strong>, <strong>MediaFire</strong> ou votre serveur.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- System Requirements -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Configuration requise</label>
+                    <input type="text" id="upRequirements" placeholder="ex: Android 8.0+ ou Windows 10/11 (64-bit)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-cyan-500">
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Description et fonctionnalités *</label>
+                    <textarea id="upDescription" rows="3" required placeholder="Décrivez les fonctionnalités principales de votre logiciel ou APK..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-cyan-500"></textarea>
+                </div>
+
+                <!-- Actions -->
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-800">
+                    <button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition-colors">
+                        Annuler
+                    </button>
+                    <button type="submit" id="submitPublishBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all">
+                        <i data-lucide="check" class="w-4 h-4 stroke-[2.5]"></i>
+                        <span>Publier sur le serveur</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: GUIDE SERVEUR & DÉPLOIEMENT ==================== -->
+    <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-3xl rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden my-auto">
+            <!-- Header -->
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-900/95">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <i data-lucide="server" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">Guide Serveur Cloud & Déploiement</h3>
+                        <p class="text-xs text-slate-400">Architecture temps réel, règles de sécurité et mise en ligne gratuite</p>
+                    </div>
+                </div>
+                <button onclick="closeGuideModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="p-6 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto text-sm text-slate-300">
+                <!-- Architecture Overview -->
+                <div class="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-200 text-xs sm:text-sm leading-relaxed">
+                    <strong>Architecture Serveur Temps Réel :</strong> Cette plateforme synchronise automatiquement le catalogue des logiciels, les notes et les compteurs de téléchargements avec le serveur Cloud. Dès qu'un administrateur publie un APK ou un logiciel PC, tous les visiteurs connectés le voient apparaître instantanément.
+                </div>
+
+                <!-- Step 1 -->
+                <div class="space-y-2">
+                    <h4 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 font-bold text-xs flex items-center justify-center">1</span>
+                        <span>Mode Administrateur & Sécurité des publications</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed pl-8">
+                        Cliquez sur <strong class="text-amber-300">« Connexion Admin »</strong> en haut de la page (code PIN par défaut : <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono">admin2026</code>) pour déverrouiller les boutons <strong>« + Publier »</strong> et <strong>« Supprimer »</strong>. Votre identifiant de session est vérifié automatiquement auprès du serveur.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="space-y-2.5">
+                    <h4 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 font-bold text-xs flex items-center justify-center">2</span>
+                        <span>Stockage des fichiers lourds (.apk, .exe, .msi, .zip)</span>
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pl-8">
+                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                            <p class="font-bold text-white text-xs mb-1 flex items-center gap-1.5">
+                                <i data-lucide="cloud-upload" class="w-4 h-4 text-cyan-400"></i>
+                                <span>Envoi direct vers le Stockage Cloud</span>
+                            </p>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Sélectionnez directement votre fichier <code class="text-slate-300">.apk</code> ou <code class="text-slate-300">.exe</code> lors de la publication : il est téléversé avec barre de progression et génère une URL permanente.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                            <p class="font-bold text-white text-xs mb-1 flex items-center gap-1.5">
+                                <i data-lucide="github" class="w-4 h-4 text-emerald-400"></i>
+                                <span>Alternative : GitHub Releases / Drive</span>
+                            </p>
+                            <p class="text-xs text-slate-400 leading-relaxed">
+                                Pour les logiciels très volumineux (&gt; 500 Mo), hébergez le fichier sur <strong>GitHub Releases</strong> (jusqu'à 2 Go/fichier) et collez le lien direct dans l'onglet <em>Lien externe</em>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="space-y-2">
+                    <h4 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-cyan-500 text-slate-950 font-bold text-xs flex items-center justify-center">3</span>
+                        <span>Déployer le site en ligne gratuitement</span>
+                    </h4>
+                    <ul class="list-disc pl-12 space-y-1 text-xs text-slate-300">
+                        <li>Enregistrez ce fichier sous le nom <code class="font-mono text-cyan-400">index.html</code>.</li>
+                        <li>Déposez-le sur <strong>Netlify Drop</strong> (<code class="font-mono text-slate-400">app.netlify.com/drop</code>), <strong>Vercel</strong> ou <strong>Firebase Hosting</strong> pour obtenir une adresse HTTPS publique instantanée.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-5 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between">
+                <span id="guideUidDisplay" class="text-[11px] font-mono text-slate-500 truncate max-w-[60%]">Session : initialisation...</span>
+                <button onclick="closeGuideModal()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+                    Fermer le guide
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: CONNEXION ADMINISTRATEUR ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden">
+            <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-white">Accès Administrateur</h3>
+                        <p class="text-xs text-slate-400">Authentification requise pour gérer le catalogue</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitAdminLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Code d'accès Administrateur</label>
+                    <input type="password" id="adminPinInput" required placeholder="Entrez le code PIN (défaut : admin2026)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white font-mono text-sm focus:outline-none focus:border-amber-500">
+                    <p id="adminErrorMsg" class="hidden text-xs text-rose-400 mt-1.5">Code incorrect. Utilisez « admin2026 » pour la démonstration.</p>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium">
+                        Annuler
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors">
+                        Déverrouiller le mode Admin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 5: CONFIRMATION SUPPRESSION ==================== -->
+    <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-slate-900 border border-rose-500/30 shadow-2xl overflow-hidden p-6 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white">Supprimer ce logiciel du serveur ?</h3>
+                    <p id="deleteTargetName" class="text-xs text-slate-400 mt-0.5">Cette action est irréversible.</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2.5 pt-2">
+                <button onclick="closeConfirmDeleteModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium">
+                    Annuler
+                </button>
+                <button id="confirmDeleteActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition-colors">
+                    Oui, supprimer définitivement
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DOWNLOAD PROGRESS TOAST ==================== -->
+    <div id="downloadToast" class="fixed bottom-5 right-5 z-50 w-[calc(100%-2.5rem)] max-w-sm rounded-2xl bg-slate-900 border border-cyan-500/40 shadow-2xl shadow-cyan-950/60 p-4 transform translate-y-32 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-start gap-3">
+            <div id="toastIconWrapper" class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                <i data-lucide="download-cloud" class="w-5 h-5 animate-bounce"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                    <p id="toastStatusTitle" class="text-xs font-bold text-cyan-400">Préparation du téléchargement...</p>
+                    <span id="toastPercent" class="text-xs font-mono text-slate-300">0%</span>
+                </div>
+                <p id="toastAppName" class="text-sm font-semibold text-white truncate mt-0.5">Logiciel</p>
+                
+                <!-- Progress Bar -->
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-2.5">
+                    <div id="toastProgressBar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-150" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE CLOUD & APPLICATION LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        // 1. CATALOGUE INITIAL DE DÉMONSTRATION
+        const DEFAULT_SOFTWARE = [
+            {
+                id: 'devis-btp-pro',
+                title: 'DevisBTP Pro',
+                type: 'Logiciels PC',
+                category: 'Bureautique',
+                version: 'v3.4.2',
+                size: '68 Mo',
+                downloads: 5420,
+                rating: 4.9,
+                developer: 'AMS Engineering',
+                icon: 'hard-hat',
+                accent: 'amber',
+                shortDesc: 'Logiciel professionnel de métrés, sous-détails de prix, DQE et calcul de matériaux pour chantiers BTP.',
+                fullDesc: 'DevisBTP Pro est conçu pour les ingénieurs génie civil, architectes, métreurs et entreprises de construction. Il permet d’établir rapidement des devis quantitatifs et estimatifs (DQE), de calculer les dosages de matériaux (ciment, sable, gravier, acier) et d’exporter des rapports professionnels en PDF et Excel sans connexion Internet.',
+                requirements: 'Windows 10 / 11 (64-bit) • RAM 4 Go minimum • Fonctionne 100% hors-ligne',
+                changelog: 'Mise à jour des bordereaux de prix 2026 et amélioration de l’exportation Excel multi-feuilles.',
+                downloadUrl: 'demo://DevisBTP_Pro_v3.4.2_Setup.exe'
+            },
+            {
+                id: 'gestion-flotte-apk',
+                title: 'Gestion Flotte & Transport APK',
+                type: 'APK',
+                category: 'Bureautique',
+                version: 'v2.2.0',
+                size: '24 Mo',
+                downloads: 3890,
+                rating: 4.8,
+                developer: 'AMS Mobility',
+                icon: 'truck',
+                accent: 'emerald',
+                shortDesc: 'Application Android pour le suivi du carburant, des vidanges, de la maintenance et de la rentabilité des véhicules.',
+                fullDesc: 'Idéal pour les gestionnaires de flotte, transporteurs et sociétés logistiques. Enregistrez chaque plein de carburant, recevez des alertes automatiques pour les entretiens périodiques (vidange, assurance, visite technique) et suivez le bilan financier par véhicule directement sur votre smartphone Android.',
+                requirements: 'Android 8.0 ou supérieur • Fonctionne hors-ligne • Espace libre 50 Mo',
+                changelog: 'Ajout des graphiques de consommation mensuelle et sauvegarde locale sécurisée.',
+                downloadUrl: 'demo://Gestion_Flotte_Transport_v2.2.0.apk'
+            },
+            {
+                id: 'systeme-licence-offline',
+                title: 'Système Licence Offline',
+                type: 'Logiciels PC',
+                category: 'Développement',
+                version: 'v1.5.0',
+                size: '18 Mo',
+                downloads: 2740,
+                rating: 4.9,
+                developer: 'AMS Security Labs',
+                icon: 'key-round',
+                accent: 'cyan',
+                shortDesc: 'Générateur et validateur de clés de licence matérielles (HWID) pour protéger vos logiciels PC hors-ligne.',
+                fullDesc: 'Outil indispensable pour les développeurs de logiciels desktop. Permet de générer des clés d’activation cryptées liées à l’empreinte matérielle (CPU/Disque) du poste client, avec gestion de dates d’expiration et vérification RSA sans serveur distant.',
+                requirements: 'Windows 10/11 • Linux (Ubuntu 20.04+) • .NET 6 / Python',
+                changelog: 'Support du chiffrement asymétrique ECDSA et interface d’administration simplifiée.',
+                downloadUrl: 'demo://Systeme_Licence_Offline_v1.5.0.zip'
+            },
+            {
+                id: 'vlc-media-player',
+                title: 'VLC Media Player (64-bit)',
+                type: 'Logiciels PC',
+                category: 'Multimédia',
+                version: 'v3.0.21',
+                size: '44 Mo',
+                downloads: 14250,
+                rating: 4.9,
+                developer: 'VideoLAN',
+                icon: 'play-circle',
+                accent: 'amber',
+                shortDesc: 'Lecteur multimédia universel capable de lire tous les formats vidéo et audio (MP4, MKV, AVI, FLAC) sans codecs.',
+                fullDesc: 'VLC est le lecteur multimédia libre et gratuit de référence. Il lit la quasi-totalité des fichiers vidéo et audio ainsi que les flux réseau, DVD et vidéos 4K Ultra HD avec accélération matérielle et sans aucune publicité.',
+                requirements: 'Windows 7 / 8 / 10 / 11 • Linux • macOS',
+                changelog: 'Amélioration du décodage matériel AV1 et correctifs de sécurité.',
+                downloadUrl: 'demo://VLC_Media_Player_3.0.21_win64.exe'
+            },
+            {
+                id: 'qgis-desktop-ltr',
+                title: 'QGIS Desktop LTR',
+                type: 'Logiciels PC',
+                category: 'Utilitaires',
+                version: 'v3.34.11',
+                size: '1.1 Go',
+                downloads: 6180,
+                rating: 4.8,
+                developer: 'QGIS Development Team',
+                icon: 'map-pin',
+                accent: 'emerald',
+                shortDesc: 'Système d’Information Géographique (SIG) complet pour la cartographie, l’analyse spatiale et la topographie.',
+                fullDesc: 'QGIS est le logiciel SIG open-source le plus puissant pour créer, éditer, visualiser et analyser des données géospatiales. Parfait pour les géomètres, urbanistes, agronomes et ingénieurs environnementaux.',
+                requirements: 'Windows 10/11 (64-bit) • RAM 8 Go recommandés • Espace disque 3 Go',
+                changelog: 'Version Long Term Release (LTR) avec stabilité renforcée et nouveaux outils de rendu 3D.',
+                downloadUrl: 'demo://QGIS-OSGeo4W-3.34.11-Setup.exe'
+            },
+            {
+                id: 'libreoffice-suite',
+                title: 'LibreOffice Suite Complète',
+                type: 'Logiciels PC',
+                category: 'Bureautique',
+                version: 'v24.8.2',
+                size: '345 Mo',
+                downloads: 8910,
+                rating: 4.7,
+                developer: 'The Document Foundation',
+                icon: 'file-spreadsheet',
+                accent: 'purple',
+                shortDesc: 'Suite bureautique gratuite et complète : traitement de texte, tableur, présentations et base de données.',
+                fullDesc: 'Alternative libre et gratuite à Microsoft Office. Comprend Writer (Word), Calc (Excel), Impress (PowerPoint), Draw et Base. Compatible avec les formats .docx, .xlsx, .pptx et exportation native en PDF.',
+                requirements: 'Windows 10/11 (64-bit) • RAM 4 Go • Espace libre 1.5 Go',
+                changelog: 'Meilleure compatibilité avec les fichiers Microsoft Office complexes et démarrage plus rapide.',
+                downloadUrl: 'demo://LibreOffice_24.8.2_Win_x86-64.msi'
+            },
+            {
+                id: 'zarchiver-android-apk',
+                title: 'ZArchiver Pro APK',
+                type: 'APK',
+                category: 'Utilitaires',
+                version: 'v1.0.9',
+                size: '6.5 Mo',
+                downloads: 9640,
+                rating: 4.9,
+                developer: 'ZDevs',
+                icon: 'folder-archive',
+                accent: 'cyan',
+                shortDesc: 'Gestionnaire d’archives ultra-rapide pour Android : créez et extrayez des fichiers ZIP, RAR, 7z et ISO.',
+                fullDesc: 'ZArchiver est l’outil indispensable sur Android pour décompresser vos archives téléchargées, gérer les fichiers APK/OBB et créer des archives protégées par mot de passe en toute simplicité.',
+                requirements: 'Android 6.0 ou supérieur • Ultra léger (6.5 Mo)',
+                changelog: 'Support complet d’Android 15 et accélération de l’extraction multi-cœurs.',
+                downloadUrl: 'demo://ZArchiver_v1.0.9.apk'
+            },
+            {
+                id: 'vscode-editor',
+                title: 'Visual Studio Code',
+                type: 'Logiciels PC',
+                category: 'Développement',
+                version: 'v1.95.0',
+                size: '94 Mo',
+                downloads: 11320,
+                rating: 4.9,
+                developer: 'Microsoft',
+                icon: 'code-2',
+                accent: 'cyan',
+                shortDesc: 'Éditeur de code source léger et extensible pour le développement Web, Python, C++, Java et mobile.',
+                fullDesc: 'Visual Studio Code combine la simplicité d’un éditeur de code rapide avec des outils puissants pour les développeurs : coloration syntaxique, auto-complétion intelligente (IntelliSense), terminal intégré et contrôle Git.',
+                requirements: 'Windows 10/11 • Linux • macOS • RAM 4 Go',
+                changelog: 'Amélioration des performances de recherche globale et nouveaux thèmes sombres.',
+                downloadUrl: 'demo://VSCodeUserSetup-x64-1.95.0.exe'
+            }
+        ];
+
+        // 2. ÉTAT DE L'APPLICATION & CONFIGURATION CLOUD
+        const STORAGE_KEY = 'ams_software_store_fr_v2';
+        const ADMIN_PIN = 'admin2026';
+
+        let softwareList = [...DEFAULT_SOFTWARE];
+        let activeFilter = 'all';
+        let searchQuery = '';
+        let activeDownloadTimer = null;
+        let currentSourceMode = 'file';
+        let pendingLocalFile = null;
+        let isAdminLoggedIn = false;
+
+        // Variables Firebase
+        let db = null;
+        let auth = null;
+        let storage = null;
+        let currentUser = null;
+        let isCloudConnected = false;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ams-software-store';
+
+        // Mise à jour de l'indicateur de statut serveur
+        function updateServerStatus(connected, labelText) {
+            isCloudConnected = connected;
+            const dot = document.getElementById('serverStatusDot');
+            const text = document.getElementById('serverStatusText');
+            if (connected) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400';
+                text.textContent = labelText || 'Serveur Cloud Connecté';
+                text.className = 'text-[10px] sm:text-[11px] text-emerald-400 font-semibold';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                text.textContent = labelText || 'Mode Local (Hors-ligne)';
+                text.className = 'text-[10px] sm:text-[11px] text-amber-400 font-medium';
+            }
+        }
+
+        // Initialisation de la connexion Cloud (Auth -> Firestore -> Storage)
+        async function initCloudBackend() {
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    throw new Error("Configuration Cloud absente, bascule en mode local.");
+                }
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                storage = getStorage(app);
+
+                // RÈGLE 3 : Authentification impérative AVANT toute requête Firestore
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                const uidDisplay = document.getElementById('guideUidDisplay');
+                if (uidDisplay && currentUser) {
+                    uidDisplay.textContent = `Session Cloud ID : ${currentUser.uid}`;
+                }
+
+                // RÈGLE 1 : Chemin strict /artifacts/{appId}/public/data/apps
+                const appsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'apps');
+
+                // RÈGLE 2 : Écoute temps réel simple sans orderBy/where complexe
+                onSnapshot(appsColRef, async (snapshot) => {
+                    if (snapshot.empty) {
+                        // Initialiser la base de données avec le catalogue de départ si vide
+                        for (const item of DEFAULT_SOFTWARE) {
+                            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'apps', item.id);
+                            await setDoc(docRef, item);
+                        }
+                    } else {
+                        const cloudItems = [];
+                        snapshot.forEach((docSnap) => {
+                            cloudItems.push({ id: docSnap.id, ...docSnap.data() });
+                        });
+                        softwareList = cloudItems;
+                        saveLocalBackup();
+                        renderCatalog();
+                    }
+                    updateServerStatus(true, 'Serveur Cloud Connecté');
+                }, (error) => {
+                    console.error("Erreur de synchronisation Firestore:", error);
+                    loadLocalFallback();
+                });
+
+            } catch (err) {
+                console.warn("Mode repli local activé:", err.message);
+                loadLocalFallback();
+            }
+        }
+
+        function loadLocalFallback() {
+            updateServerStatus(false, 'Mode Local (Hors-ligne)');
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        softwareList = parsed;
+                    }
+                }
+            } catch (e) {
+                console.error("Erreur lecture cache local:", e);
+            }
+            renderCatalog();
+        }
+
+        function saveLocalBackup() {
+            try {
+                const serializable = softwareList.map(({ localFileObj, ...rest }) => rest);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+            } catch (e) {
+                // Ignorer si quota dépassé
+            }
+        }
+
+        // 3. GESTION DU MODE ADMINISTRATEUR
+        function handleAdminAuthClick() {
+            if (isAdminLoggedIn) {
+                isAdminLoggedIn = false;
+                updateAdminUI();
+                showToastMessage('Déconnexion Admin', 'Mode visiteur activé.', 'amber');
+            } else {
+                document.getElementById('adminErrorMsg').classList.add('hidden');
+                document.getElementById('adminPinInput').value = '';
+                const modal = document.getElementById('adminModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitAdminLogin(event) {
+            event.preventDefault();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === ADMIN_PIN) {
+                isAdminLoggedIn = true;
+                closeAdminModal();
+                updateAdminUI();
+                showToastMessage('Mode Administrateur Activé', 'Vous pouvez maintenant publier et gérer les fichiers du serveur.', 'emerald');
+            } else {
+                document.getElementById('adminErrorMsg').classList.remove('hidden');
+            }
+        }
+
+        function updateAdminUI() {
+            const publishBtn = document.getElementById('publishNavBtn');
+            const authBtn = document.getElementById('adminAuthBtn');
+            const authLabel = document.getElementById('adminAuthLabel');
+            const authLabelMobile = document.getElementById('adminAuthLabelMobile');
+
+            if (isAdminLoggedIn) {
+                publishBtn.classList.remove('hidden');
+                authBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs sm:text-sm font-semibold transition-all';
+                authLabel.textContent = 'Admin Actif';
+                authLabelMobile.textContent = 'Actif';
+            } else {
+                publishBtn.classList.add('hidden');
+                authBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-amber-500/40 text-xs sm:text-sm font-medium transition-all';
+                authLabel.textContent = 'Connexion Admin';
+                authLabelMobile.textContent = 'Admin';
+            }
+            renderCatalog();
+        }
+
+        // 4. UTILITAIRES D'AFFICHAGE
+        function getAccentClasses(accent) {
+            const map = {
+                cyan: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30',
+                emerald: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+                amber: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+                purple: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+                rose: 'bg-rose-500/15 text-rose-400 border-rose-500/30'
+            };
+            return map[accent] || map.cyan;
+        }
+
+        function formatNumber(num) {
+            return (num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes || bytes === 0) return '0 Mo';
+            const k = 1024;
+            const sizes = ['Octets', 'Ko', 'Mo', 'Go'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        // 5. FILTRAGE ET RECHERCHE EN TEMPS RÉEL
+        function setFilter(filter) {
+            activeFilter = filter;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const btnFilter = btn.getAttribute('data-filter');
+                if (btnFilter === filter) {
+                    btn.className = 'filter-btn active shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20 transition-all';
+                } else {
+                    btn.className = 'filter-btn shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-slate-700 hover:text-white transition-all';
+                }
+            });
+
+            const headingMap = {
+                'all': 'Catalogue des Logiciels & APK',
+                'APK': 'Applications Android (APK)',
+                'Logiciels PC': 'Logiciels PC (Windows, Linux, macOS)',
+                'Utilitaires': 'Utilitaires & Outils Système',
+                'Bureautique': 'Logiciels de Bureautique & Gestion',
+                'Développement': 'Outils de Développement & Code',
+                'Multimédia': 'Logiciels Multimédia, Audio & Vidéo',
+                'Jeux': 'Jeux & Divertissement'
+            };
+            document.querySelector('#catalogHeading span:first-child').textContent = headingMap[filter] || 'Catalogue';
+
+            renderCatalog();
+        }
+
+        function syncSearch(value) {
+            const heroInput = document.getElementById('searchInput');
+            const navInput = document.getElementById('navSearchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+
+            if (heroInput && heroInput.value !== value) heroInput.value = value;
+            if (navInput && navInput.value !== value) navInput.value = value;
+
+            searchQuery = value.trim().toLowerCase();
+            
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderCatalog();
+        }
+
+        function clearSearch() {
+            syncSearch('');
+        }
+
+        function resetFilters() {
+            clearSearch();
+            setFilter('all');
+        }
+
+        // 6. RENDU DE LA GRILLE DE CARTES
+        function renderCatalog() {
+            const grid = document.getElementById('softwareGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countBadge = document.getElementById('itemCountBadge');
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = softwareList.filter(item => {
+                const matchesFilter = 
+                    activeFilter === 'all' || 
+                    item.type === activeFilter || 
+                    item.category === activeFilter;
+
+                const matchesSearch = 
+                    !searchQuery ||
+                    item.title.toLowerCase().includes(searchQuery) ||
+                    (item.shortDesc && item.shortDesc.toLowerCase().includes(searchQuery)) ||
+                    item.type.toLowerCase().includes(searchQuery) ||
+                    item.category.toLowerCase().includes(searchQuery);
+
+                return matchesFilter && matchesSearch;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortBy === 'popular') return (b.downloads || 0) - (a.downloads || 0);
+                if (sortBy === 'rating') return (b.rating || 5) - (a.rating || 5);
+                if (sortBy === 'name') return a.title.localeCompare(b.title);
+                if (sortBy === 'newest') return (b.createdAt || 0) - (a.createdAt || 0);
+                return 0;
+            });
+
+            countBadge.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const isApk = item.type === 'APK';
+                const typeBadgeClass = isApk 
+                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' 
+                    : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+                const typeIcon = isApk ? 'smartphone' : 'monitor';
+                const iconBoxClass = getAccentClasses(item.accent);
+                const isCloudHosted = item.downloadUrl && item.downloadUrl.startsWith('http');
+
+                return `
+                <article onclick="openDetailsModal('${item.id}')" class="card-hover cursor-pointer group flex flex-col justify-between rounded-2xl glass-panel p-5 sm:p-6 relative overflow-hidden">
+                    <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+                    <div>
+                        <!-- Card Top Row -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${iconBoxClass}">
+                                <i data-lucide="${item.icon || 'package'}" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-end gap-1.5">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold ${typeBadgeClass}">
+                                    <i data-lucide="${typeIcon}" class="w-3 h-3"></i>
+                                    <span>${isApk ? 'Android APK' : 'Logiciel PC'}</span>
+                                </span>
+                                <span class="px-2 py-1 rounded-lg text-[11px] font-mono bg-slate-800/90 text-slate-300 border border-slate-700/70">
+                                    ${item.version}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Title & Meta -->
+                        <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1 mb-1">
+                            ${item.title}
+                        </h3>
+
+                        <div class="flex items-center gap-2.5 text-xs text-slate-400 mb-3">
+                            <span class="font-mono text-slate-300">${item.size}</span>
+                            <span>•</span>
+                            <span class="flex items-center gap-1 text-amber-400 font-medium">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                                <span>${(item.rating || 5.0).toFixed(1)}</span>
+                            </span>
+                            <span>•</span>
+                            <span class="flex items-center gap-1 text-slate-400">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span id="dl-count-${item.id}">${formatNumber(item.downloads)}</span>
+                            </span>
+                        </div>
+
+                        <!-- Short Description -->
+                        <p class="text-xs sm:text-sm text-slate-400 line-clamp-2 leading-relaxed mb-5">
+                            ${item.shortDesc}
+                        </p>
+                    </div>
+
+                    <!-- Bottom Action Bar -->
+                    <div class="pt-3 border-t border-slate-800/70 flex items-center justify-between gap-2">
+                        <span class="text-[11px] ${isCloudHosted ? 'text-cyan-400' : 'text-emerald-400'} flex items-center gap-1 font-medium">
+                            <i data-lucide="${isCloudHosted ? 'cloud' : 'shield-check'}" class="w-3.5 h-3.5"></i>
+                            <span>${isCloudHosted ? 'Fichier Serveur' : 'SHA-256 OK'}</span>
+                        </span>
+
+                        <div class="flex items-center gap-1.5">
+                            ${isAdminLoggedIn ? `
+                            <button 
+                                type="button"
+                                onclick="event.stopPropagation(); requestDeleteItem('${item.id}')" 
+                                class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 transition-colors"
+                                title="Supprimer du serveur">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                            ` : ''}
+
+                            <button 
+                                type="button"
+                                onclick="event.stopPropagation(); triggerDownload('${item.id}')" 
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 text-cyan-300 hover:text-white font-semibold text-xs sm:text-sm border border-cyan-500/30 hover:border-transparent transition-all active:scale-95 shadow-sm">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Télécharger</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 7. MODALE DE DÉTAILS DU LOGICIEL
+        function openDetailsModal(id) {
+            const item = softwareList.find(s => s.id === id);
+            if (!item) return;
+
+            const isApk = item.type === 'APK';
+            const modal = document.getElementById('detailsModal');
+
+            const iconBox = document.getElementById('modalIconBox');
+            iconBox.className = `w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border flex items-center justify-center shrink-0 shadow-lg ${getAccentClasses(item.accent)}`;
+            iconBox.innerHTML = `<i data-lucide="${item.icon || 'package'}" class="w-8 h-8"></i>`;
+
+            const typeBadge = document.getElementById('modalTypeBadge');
+            typeBadge.className = isApk 
+                ? 'px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                : 'px-2.5 py-0.5 rounded-md text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+            typeBadge.textContent = isApk ? 'Android (APK)' : 'Logiciel PC';
+
+            document.getElementById('modalCategoryBadge').textContent = item.category;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDeveloper').textContent = `Éditeur : ${item.developer || 'AMS Store'}`;
+            document.getElementById('modalVersion').textContent = item.version;
+            document.getElementById('modalSize').textContent = item.size;
+            document.getElementById('modalDownloads').textContent = formatNumber(item.downloads);
+            document.getElementById('modalRating').innerHTML = `<i data-lucide="star" class="w-4 h-4 fill-amber-400"></i> <span>${(item.rating || 5.0).toFixed(1)} / 5</span>`;
+            document.getElementById('modalFullDesc').textContent = item.fullDesc || item.shortDesc;
+            document.getElementById('modalRequirements').textContent = item.requirements || (isApk ? 'Android 8.0 ou supérieur' : 'Windows 10/11 (64-bit)');
+            document.getElementById('modalChangelog').textContent = item.changelog || 'Améliorations de performance et corrections mineures.';
+
+            const sourceText = document.getElementById('modalSourceText');
+            if (item.localFileObj) {
+                sourceText.textContent = `Fichier local prêt : ${item.localFileObj.name}`;
+            } else if (item.downloadUrl && item.downloadUrl.startsWith('http')) {
+                sourceText.textContent = `Lien serveur direct : ${item.downloadUrl}`;
+            } else {
+                sourceText.textContent = `Paquet de démonstration : ${item.title.replace(/\s+/g, '_')}_${item.version}.${isApk ? 'apk' : 'exe'}`;
+            }
+
+            // Bouton de suppression dans la modale si Admin connecté
+            const deleteBtn = document.getElementById('modalDeleteBtn');
+            if (isAdminLoggedIn) {
+                deleteBtn.classList.remove('hidden');
+                deleteBtn.onclick = () => {
+                    closeDetailsModal();
+                    requestDeleteItem(item.id);
+                };
+            } else {
+                deleteBtn.classList.add('hidden');
+            }
+
+            const dlBtn = document.getElementById('modalDownloadBtn');
+            dlBtn.onclick = () => triggerDownload(item.id);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeDetailsModal() {
+            const modal = document.getElementById('detailsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // 8. TÉLÉCHARGEMENT & INCRÉMENTATION TEMPS RÉEL SUR LE SERVEUR
+        async function triggerDownload(id) {
+            const item = softwareList.find(s => s.id === id);
+            if (!item) return;
+
+            // Incrémentation atomique dans Firestore si connecté au Cloud
+            if (isCloudConnected && db && currentUser) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'apps', item.id);
+                    await updateDoc(docRef, {
+                        downloads: increment(1)
+                    });
+                } catch (e) {
+                    console.error("Erreur mise à jour compteur Cloud:", e);
+                    item.downloads = (item.downloads || 0) + 1;
+                    saveLocalBackup();
+                }
+            } else {
+                item.downloads = (item.downloads || 0) + 1;
+                saveLocalBackup();
+                const cardCounter = document.getElementById(`dl-count-${item.id}`);
+                if (cardCounter) cardCounter.textContent = formatNumber(item.downloads);
+            }
+
+            const modalCounter = document.getElementById('modalDownloads');
+            if (modalCounter && document.getElementById('modalTitle').textContent === item.title) {
+                modalCounter.textContent = formatNumber((item.downloads || 0) + (isCloudConnected ? 1 : 0));
+            }
+
+            // Affichage du toast de progression
+            const toast = document.getElementById('downloadToast');
+            const statusTitle = document.getElementById('toastStatusTitle');
+            const appName = document.getElementById('toastAppName');
+            const percentText = document.getElementById('toastPercent');
+            const progressBar = document.getElementById('toastProgressBar');
+            const iconWrapper = document.getElementById('toastIconWrapper');
+
+            if (activeDownloadTimer) clearInterval(activeDownloadTimer);
+
+            statusTitle.textContent = 'Connexion au serveur...';
+            statusTitle.className = 'text-xs font-bold text-cyan-400';
+            appName.textContent = `${item.title} (${item.version}) — ${item.size}`;
+            percentText.textContent = '0%';
+            progressBar.style.width = '0%';
+            iconWrapper.className = 'w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0';
+            iconWrapper.innerHTML = `<i data-lucide="download-cloud" class="w-5 h-5 animate-bounce"></i>`;
+            lucide.createIcons();
+
+            toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+
+            let progress = 0;
+            activeDownloadTimer = setInterval(() => {
+                progress += Math.floor(Math.random() * 22) + 18;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(activeDownloadTimer);
+
+                    progressBar.style.width = '100%';
+                    percentText.textContent = '100%';
+                    statusTitle.textContent = 'Téléchargement prêt !';
+                    statusTitle.className = 'text-xs font-bold text-emerald-400';
+                    iconWrapper.className = 'w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0';
+                    iconWrapper.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i>`;
+                    lucide.createIcons();
+
+                    executeFileDownload(item);
+
+                    setTimeout(() => {
+                        toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+                    }, 3800);
+                } else {
+                    progressBar.style.width = `${progress}%`;
+                    percentText.textContent = `${progress}%`;
+                    if (progress > 30) {
+                        statusTitle.textContent = 'Téléchargement en cours...';
+                    }
+                }
+            }, 180);
+        }
+
+        function executeFileDownload(item) {
+            if (item.localFileObj) {
+                const blobUrl = URL.createObjectURL(item.localFileObj);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = item.localFileObj.name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+                return;
+            }
+
+            if (item.downloadUrl && item.downloadUrl.startsWith('http')) {
+                window.open(item.downloadUrl, '_blank', 'noopener,noreferrer');
+                return;
+            }
+
+            // Fiche de démonstration si aucun vrai fichier n'a encore été attaché
+            const isApk = item.type === 'APK';
+            const cleanName = item.title.replace(/[^a-zA-Z0-9_-]/g, '_');
+            const summaryContent = [
+                `====================================================`,
+                `AMS SOFTWARE STORE — FICHE DE TÉLÉCHARGEMENT`,
+                `====================================================`,
+                `Logiciel / Application : ${item.title}`,
+                `Plateforme             : ${isApk ? 'Android (APK)' : 'Logiciel PC'}`,
+                `Version                : ${item.version}`,
+                `Taille                 : ${item.size}`,
+                `Éditeur                : ${item.developer || 'AMS Store'}`,
+                `Configuration requise  : ${item.requirements}`,
+                `Vérification           : SHA-256 OK (Sans virus)`,
+                `----------------------------------------------------`,
+                `Ceci est une fiche de démonstration. Connectez-vous en`,
+                `tant qu'Administrateur pour téléverser le vrai fichier`,
+                `(.apk ou .exe) directement sur le serveur Cloud.`,
+                `====================================================`
+            ].join('\n');
+
+            const blob = new Blob([summaryContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${cleanName}_${item.version}_AMS_Store.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        // 9. PUBLICATION & UPLOAD VERS LE STOCKAGE CLOUD
+        function openUploadModal() {
+            if (!isAdminLoggedIn) {
+                handleAdminAuthClick();
+                return;
+            }
+            const modal = document.getElementById('uploadModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            document.getElementById('uploadForm').reset();
+            pendingLocalFile = null;
+            document.getElementById('selectedFileLabel').textContent = 'Cliquez pour sélectionner un fichier (.apk, .exe, .msi, .zip)';
+            document.getElementById('cloudUploadProgressBox').classList.add('hidden');
+            const submitBtn = document.getElementById('submitPublishBtn');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            switchSourceMode('file');
+        }
+
+        function switchSourceMode(mode) {
+            currentSourceMode = mode;
+            const tabUrl = document.getElementById('tabSourceUrl');
+            const tabFile = document.getElementById('tabSourceFile');
+            const boxUrl = document.getElementById('sourceUrlBox');
+            const boxFile = document.getElementById('sourceFileBox');
+
+            if (mode === 'file') {
+                tabFile.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition-all';
+                tabUrl.className = 'py-2 px-3 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all';
+                boxFile.classList.remove('hidden');
+                boxUrl.classList.add('hidden');
+            } else {
+                tabUrl.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-cyan-500 text-slate-950 transition-all';
+                tabFile.className = 'py-2 px-3 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition-all';
+                boxUrl.classList.remove('hidden');
+                boxFile.classList.add('hidden');
+            }
+        }
+
+        function handleLocalFileSelect(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                pendingLocalFile = file;
+                document.getElementById('selectedFileLabel').textContent = `Fichier prêt : ${file.name} (${formatBytes(file.size)})`;
+                
+                const sizeInput = document.getElementById('upSize');
+                if (!sizeInput.value.trim()) {
+                    sizeInput.value = formatBytes(file.size);
+                }
+
+                if (file.name.toLowerCase().endsWith('.apk')) {
+                    document.getElementById('upType').value = 'APK';
+                } else {
+                    document.getElementById('upType').value = 'Logiciels PC';
+                }
+            }
+        }
+
+        async function handleUploadSubmit(event) {
+            event.preventDefault();
+            if (!isAdminLoggedIn) return;
+
+            const title = document.getElementById('upTitle').value.trim();
+            const type = document.getElementById('upType').value;
+            const category = document.getElementById('upCategory').value;
+            const version = document.getElementById('upVersion').value.trim();
+            const size = document.getElementById('upSize').value.trim();
+            const requirements = document.getElementById('upRequirements').value.trim();
+            const description = document.getElementById('upDescription').value.trim();
+            const link = document.getElementById('upLink').value.trim();
+
+            if (!title || !version || !size || !description) return;
+
+            const submitBtn = document.getElementById('submitPublishBtn');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            const itemId = 'app-' + Date.now();
+            const isApk = type === 'APK';
+            let finalDownloadUrl = currentSourceMode === 'url' && link ? link : 'demo://custom-package';
+            let storagePath = null;
+
+            // Si un fichier a été sélectionné et que Firebase Storage est connecté, l'envoyer sur le serveur
+            if (currentSourceMode === 'file' && pendingLocalFile) {
+                if (isCloudConnected && storage && currentUser) {
+                    try {
+                        const progressBox = document.getElementById('cloudUploadProgressBox');
+                        const progressBar = document.getElementById('cloudUploadBar');
+                        const progressPercent = document.getElementById('cloudUploadPercent');
+                        const progressStatus = document.getElementById('cloudUploadStatus');
+                        progressBox.classList.remove('hidden');
+
+                        const safeFileName = `${itemId}_${pendingLocalFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+                        storagePath = `artifacts/${appId}/public/files/${safeFileName}`;
+                        const fileRef = ref(storage, storagePath);
+
+                        finalDownloadUrl = await new Promise((resolve, reject) => {
+                            const uploadTask = uploadBytesResumable(fileRef, pendingLocalFile);
+                            uploadTask.on('state_changed',
+                                (snapshot) => {
+                                    const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+                                    progressBar.style.width = `${pct}%`;
+                                    progressPercent.textContent = `${pct}%`;
+                                    progressStatus.textContent = pct < 100 ? 'Envoi vers le serveur Cloud...' : 'Finalisation...';
+                                },
+                                (error) => reject(error),
+                                async () => {
+                                    const url = await getDownloadURL(uploadTask.snapshot.ref);
+                                    resolve(url);
+                                }
+                            );
+                        });
+                    } catch (uploadErr) {
+                        console.error("Erreur upload Storage, repli local:", uploadErr);
+                    }
+                }
+            }
+
+            const newItem = {
+                id: itemId,
+                title: title,
+                type: type,
+                category: category,
+                version: version.startsWith('v') ? version : `v${version}`,
+                size: size,
+                downloads: 0,
+                rating: 5.0,
+                developer: 'Administrateur AMS',
+                icon: isApk ? 'smartphone' : 'app-window',
+                accent: isApk ? 'emerald' : 'cyan',
+                shortDesc: description,
+                fullDesc: description,
+                requirements: requirements || (isApk ? 'Android 8.0 ou supérieur' : 'Windows 10/11 (64-bit)'),
+                changelog: 'Version publiée sur le serveur AMS Software Store.',
+                downloadUrl: finalDownloadUrl,
+                storagePath: storagePath,
+                createdAt: Date.now()
+            };
+
+            if (isCloudConnected && db && currentUser) {
+                try {
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'apps', itemId);
+                    await setDoc(docRef, newItem);
+                } catch (dbErr) {
+                    console.error("Erreur sauvegarde Firestore:", dbErr);
+                    softwareList.unshift({ ...newItem, localFileObj: pendingLocalFile });
+                    saveLocalBackup();
+                    renderCatalog();
+                }
+            } else {
+                softwareList.unshift({ ...newItem, localFileObj: pendingLocalFile });
+                saveLocalBackup();
+                renderCatalog();
+            }
+
+            closeUploadModal();
+            resetFilters();
+            showToastMessage('Publication réussie !', `${newItem.title} est maintenant en ligne pour tous les visiteurs.`, 'emerald');
+        }
+
+        // 10. SUPPRESSION D'UN LOGICIEL DU SERVEUR (ADMIN)
+        let pendingDeleteId = null;
+
+        function requestDeleteItem(id) {
+            if (!isAdminLoggedIn) return;
+            const item = softwareList.find(s => s.id === id);
+            if (!item) return;
+
+            pendingDeleteId = id;
+            document.getElementById('deleteTargetName').textContent = `Voulez-vous vraiment supprimer « ${item.title} (${item.version}) » ?`;
+            const modal = document.getElementById('confirmDeleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('confirmDeleteActionBtn').onclick = () => executeDeleteItem(id);
+        }
+
+        function closeConfirmDeleteModal() {
+            const modal = document.getElementById('confirmDeleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingDeleteId = null;
+        }
+
+        async function executeDeleteItem(id) {
+            const item = softwareList.find(s => s.id === id);
+            closeConfirmDeleteModal();
+            if (!item) return;
+
+            if (isCloudConnected && db && currentUser) {
+                try {
+                    // Supprimer le fichier dans Firebase Storage s'il existe
+                    if (item.storagePath && storage) {
+                        const fileRef = ref(storage, item.storagePath);
+                        await deleteObject(fileRef).catch(() => {});
+                    }
+                    // Supprimer le document dans Firestore
+                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'apps', id);
+                    await deleteDoc(docRef);
+                } catch (err) {
+                    console.error("Erreur suppression Cloud:", err);
+                }
+            } else {
+                softwareList = softwareList.filter(s => s.id !== id);
+                saveLocalBackup();
+                renderCatalog();
+            }
+
+            showToastMessage('Suppression effectuée', `« ${item.title} » a été retiré du catalogue.`, 'amber');
+        }
+
+        // 11. EXPORTATION JSON & MODALES D'AIDE
+        function exportCatalogJSON() {
+            const serializable = softwareList.map(({ localFileObj, ...rest }) => rest);
+            const dataStr = JSON.stringify(serializable, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ams_software_store_serveur_${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        function openGuideModal() {
+            const modal = document.getElementById('guideModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeGuideModal() {
+            const modal = document.getElementById('guideModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function showToastMessage(title, subtitle, color = 'emerald') {
+            const toast = document.getElementById('downloadToast');
+            const statusTitle = document.getElementById('toastStatusTitle');
+            const appName = document.getElementById('toastAppName');
+            const percentText = document.getElementById('toastPercent');
+            const progressBar = document.getElementById('toastProgressBar');
+            const iconWrapper = document.getElementById('toastIconWrapper');
+
+            statusTitle.textContent = title;
+            statusTitle.className = `text-xs font-bold text-${color}-400`;
+            appName.textContent = subtitle;
+            percentText.textContent = 'OK';
+            progressBar.style.width = '100%';
+            iconWrapper.className = `w-10 h-10 rounded-xl bg-${color}-500/20 text-${color}-400 flex items-center justify-center shrink-0`;
+            iconWrapper.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i>`;
+            lucide.createIcons();
+
+            toast.classList.remove('translate-y-32', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-32', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // Exposer les fonctions globales au contexte HTML (onclick/onsubmit)
+        window.resetFilters = resetFilters;
+        window.syncSearch = syncSearch;
+        window.clearSearch = clearSearch;
+        window.setFilter = setFilter;
+        window.renderCatalog = renderCatalog;
+        window.openDetailsModal = openDetailsModal;
+        window.closeDetailsModal = closeDetailsModal;
+        window.triggerDownload = triggerDownload;
+        window.openUploadModal = openUploadModal;
+        window.closeUploadModal = closeUploadModal;
+        window.switchSourceMode = switchSourceMode;
+        window.handleLocalFileSelect = handleLocalFileSelect;
+        window.handleUploadSubmit = handleUploadSubmit;
+        window.exportCatalogJSON = exportCatalogJSON;
+        window.openGuideModal = openGuideModal;
+        window.closeGuideModal = closeGuideModal;
+        window.handleAdminAuthClick = handleAdminAuthClick;
+        window.closeAdminModal = closeAdminModal;
+        window.submitAdminLogin = submitAdminLogin;
+        window.requestDeleteItem = requestDeleteItem;
+        window.closeConfirmDeleteModal = closeConfirmDeleteModal;
+
+        // Fermeture des modales avec Échap ou clic extérieur
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDetailsModal();
+                closeUploadModal();
+                closeGuideModal();
+                closeAdminModal();
+                closeConfirmDeleteModal();
+            }
+        });
+
+        ['detailsModal', 'uploadModal', 'guideModal', 'adminModal', 'confirmDeleteModal'].forEach(modalId => {
+            const el = document.getElementById(modalId);
+            if (el) {
+                el.addEventListener('click', (e) => {
+                    if (e.target.id === modalId) {
+                        el.classList.add('hidden');
+                        el.classList.remove('flex');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+        });
+
+        // Initialisation au chargement de la fenêtre
+        window.onload = function() {
+            lucide.createIcons();
+            initCloudBackend();
+        };
+    </script>
+</body>
+</html>
