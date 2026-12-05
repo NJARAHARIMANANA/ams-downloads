@@ -1,12 +1,13 @@
+
 [
   {
-    "id": "app_1796502597144",
+    "id": "app_1796502972710",
     "name": "Gestion du Transport Mada",
     "category": "APK",
     "version": "v1.0.1",
     "size": "4 Mo",
     "os": "Android 8+",
-    "url": "sha256:cd1ad3570d0a24941a50988f9fb7f524ded68ac7ba201945bf065755aab8664b",
+    "url": "https://github.com/NJARAHARIMANANA/ams-downloads/releases/download/untagged-70ee7358b3eaf4841a9e/Gestion.de.Transport.Madagascar.apk",
     "desc": "Cette application est conçue pour les conducteurs, les propriétaires de véhicules et les passagers. Elle évite d’avoir recours à des calculs manuels fastidieux et contribue à prévenir diverses formes d’exploitation. « Gestion du transport Mada » est la solution pour nous tous — et elle est 100 % gratuite."
   }
 ]
