@@ -1,5 +1,14 @@
-
 [
+  {
+    "id": "app_1796575076854",
+    "name": "POS Vente Stock et Restaurant",
+    "category": "Logiciel",
+    "version": "v1.0.1",
+    "size": "16",
+    "os": "Windows",
+    "url": "https://github.com/NJARAHARIMANANA/ams-downloads/releases/download/untagged-046eda5d20bd50decc4b/POS.VENTE.STOCK.ET.RESTAURANT.zip",
+    "desc": "POS est un logiciel Windows de caisse, stock, restaurant et chambres conçu par NJARAHARIMANANA Arsène . Il fonctionne hors ligne sur une base SQLite locale, avec pavé numérique tactile, thèmes sombre, claire ou dynamique, interface français/anglais et formatage libre de la devise, des décimales et des milliers.\n\nL'écran POS sépare la caisse à gauche et les articles illustrés par catégorie à droite, gère Espèce, Mobile Money et Virement Bancaire, et imprime des tickets à QR code unique en 56 mm, 80 mm, B5 ou A4. Le volet Restaurant gère tables, plats et chambres avec fiche client et tarifs horaires ou journaliers, tandis que le tableau de bord, le tiroir-caisse, l'historique séparé (export CSV et PDF) et les comptes Administrateur et Caissier complètent le suivi"
+  },
   {
     "id": "app_1796502972710",
     "name": "Gestion du Transport Mada",
